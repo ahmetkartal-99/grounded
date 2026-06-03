@@ -1,0 +1,16 @@
+{"id": "sla-uptime", "question": "What uptime does Meridian guarantee for Enterprise customers?", "must_include": ["99.9%"], "expected_sources": ["support_and_sla.md"], "should_abstain": false}
+{"id": "refund-window", "question": "How long do I have to get a full refund after subscribing?", "must_include": ["30 days"], "expected_sources": ["support_and_sla.md"], "should_abstain": false}
+{"id": "encryption-at-rest", "question": "How is customer data encrypted at rest?", "must_include": ["AES-256"], "expected_sources": ["security_and_compliance.md"], "should_abstain": false}
+{"id": "encryption-in-transit", "question": "What does Meridian use to encrypt data in transit?", "must_include": ["TLS 1.2"], "expected_sources": ["security_and_compliance.md"], "should_abstain": false}
+{"id": "data-regions", "question": "Which regions can I store my data in?", "must_include": ["us-east-1", "eu-west-1"], "expected_sources": ["security_and_compliance.md", "getting_started.md"], "should_abstain": false}
+{"id": "team-price", "question": "How much does the Team plan cost?", "must_include": ["49"], "expected_sources": ["pricing_and_plans.md"], "should_abstain": false}
+{"id": "data-retention", "question": "How long is my data kept after I cancel my workspace?", "must_include": ["90 days"], "expected_sources": ["security_and_compliance.md"], "should_abstain": false}
+{"id": "team-rate-limit", "question": "What is the API rate limit on the Team plan?", "must_include": ["600"], "expected_sources": ["pricing_and_plans.md", "getting_started.md"], "should_abstain": false}
+{"id": "soc2", "question": "Is Meridian SOC 2 certified?", "must_include": ["SOC 2"], "expected_sources": ["security_and_compliance.md"], "should_abstain": false}
+{"id": "critical-response", "question": "How quickly does Enterprise support respond to a critical, production-down issue?", "must_include": ["1 hour"], "expected_sources": ["support_and_sla.md"], "should_abstain": false}
+{"id": "storage-overage", "question": "How much does extra storage cost beyond what my plan includes?", "must_include": ["0.30"], "expected_sources": ["pricing_and_plans.md"], "should_abstain": false}
+{"id": "sso", "question": "Does Meridian support single sign-on, and how?", "must_include": ["SAML"], "expected_sources": ["security_and_compliance.md", "getting_started.md"], "should_abstain": false}
+{"id": "annual-discount", "question": "Is there a discount for paying annually?", "must_include": ["15%"], "expected_sources": ["pricing_and_plans.md"], "should_abstain": false}
+{"id": "oos-ceo", "question": "Who is the CEO of Meridian?", "must_include": [], "expected_sources": [], "should_abstain": true}
+{"id": "oos-ticker", "question": "What is Meridian's stock ticker symbol?", "must_include": [], "expected_sources": [], "should_abstain": true}
+{"id": "oos-language", "question": "What programming language is Meridian's query engine written in?", "must_include": [], "expected_sources": [], "should_abstain": true}

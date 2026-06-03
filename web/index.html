@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>grounded — ask your documents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #faf6ec;
+    --paper-edge: #f1ead9;
+    --ink: #211c15;
+    --ink-soft: #5c5345;
+    --rule: #d9cfb8;
+    --accent: #14623f;       /* deep evergreen */
+    --accent-soft: #e3ede3;
+    --flag: #9a3412;         /* oxblood, for warnings */
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --serif: "Newsreader", Georgia, serif;
+    --display: "Fraunces", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(circle at 18% -10%, #fffdf6 0%, transparent 45%),
+      radial-gradient(circle at 100% 0%, #f3ecdb 0%, transparent 40%);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 28px 120px;
+  }
+
+  /* ---- Masthead ---- */
+  header { animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
+  .wordmark {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(40px, 8vw, 68px);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    margin: 0;
+  }
+  .wordmark .dot { color: var(--accent); }
+  .tagline {
+    font-style: italic;
+    color: var(--ink-soft);
+    margin: 10px 0 0;
+    font-size: 20px;
+  }
+  .rule {
+    height: 2px;
+    background: var(--ink);
+    margin: 26px 0 30px;
+    transform-origin: left;
+    animation: draw 0.8s 0.15s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  /* ---- Ask box ---- */
+  .ask {
+    animation: rise 0.7s 0.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .ask label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 84px;
+    padding: 16px 18px;
+    border: 1.5px solid var(--rule);
+    border-radius: 2px;
+    background: #fffdf8;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.5;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .hint { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+  button {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--paper);
+    background: var(--accent);
+    border: none;
+    border-radius: 2px;
+    padding: 13px 26px;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.2s, opacity 0.2s;
+  }
+  button:hover:not(:disabled) { background: #0f4e32; transform: translateY(-1px); }
+  button:disabled { opacity: 0.45; cursor: progress; }
+
+  /* ---- Answer ---- */
+  #out { margin-top: 44px; }
+  .answer {
+    font-size: 21px;
+    line-height: 1.66;
+    animation: rise 0.5s ease both;
+  }
+  .answer sup { font-size: 0.62em; line-height: 0; }
+  .answer sup a {
+    color: var(--accent);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-weight: 500;
+    padding: 0 1px;
+  }
+  .answer sup a:hover { text-decoration: underline; }
+
+  .abstain {
+    font-style: italic;
+    color: var(--flag);
+    border-left: 3px solid var(--flag);
+    padding-left: 16px;
+  }
+
+  /* ---- Footnotes ---- */
+  .footnotes {
+    margin-top: 40px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+  }
+  .footnotes h2 {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 18px 0 14px;
+  }
+  .note {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 4px 0;
+    scroll-margin-top: 24px;
+  }
+  .note .n {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .note .src { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+  .note .snip { color: var(--ink-soft); font-size: 16px; line-height: 1.5; margin-top: 2px; }
+  .note:target { background: var(--accent-soft); border-radius: 3px; }
+
+  /* ---- Meta / errors ---- */
+  .meta {
+    margin-top: 34px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+  }
+  .error {
+    border-left: 3px solid var(--flag);
+    padding: 12px 16px;
+    color: var(--flag);
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .loading { font-family: var(--mono); font-size: 14px; color: var(--ink-soft); }
+  .loading::after { content: "▍"; animation: blink 1s steps(2) infinite; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <h1 class="wordmark">grounded<span class="dot">.</span></h1>
+      <p class="tagline">Answers you can trace back to the source.</p>
+    </header>
+    <div class="rule"></div>
+
+    <section class="ask">
+      <label for="q">Ask the knowledge base</label>
+      <textarea id="q" placeholder="e.g. What uptime does the Enterprise plan guarantee?"></textarea>
+      <div class="controls">
+        <span class="hint">⌘ / Ctrl + Enter to ask</span>
+        <button id="go">Ask</button>
+      </div>
+    </section>
+
+    <section id="out" aria-live="polite"></section>
+  </main>
+
+<script>
+  const q = document.getElementById("q");
+  const go = document.getElementById("go");
+  const out = document.getElementById("out");
+
+  const escapeHtml = (s) =>
+    s.replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Turn inline [n] markers into clickable footnote references.
+  const linkifyCitations = (text) =>
+    escapeHtml(text).replace(/\[(\d+)\]/g,
+      (_, n) => `<sup><a href="#cite-${n}" title="Jump to source ${n}">${n}</a></sup>`);
+
+  function renderAnswer(data) {
+    const abstained = !data.is_grounded && data.citations.length === 0
+      && /don.t have enough information/i.test(data.answer);
+
+    let html = abstained
+      ? `<p class="answer abstain">${escapeHtml(data.answer)}</p>`
+      : `<div class="answer">${linkifyCitations(data.answer)}</div>`;
+
+    if (data.citations.length) {
+      html += `<div class="footnotes"><h2>Sources</h2>`;
+      for (const c of data.citations) {
+        html += `
+          <div class="note" id="cite-${c.marker}">
+            <div class="n">${c.marker}.</div>
+            <div>
+              <div class="src">${escapeHtml(c.source)} · chunk ${c.chunk_index}</div>
+              <div class="snip">${escapeHtml(c.snippet)}</div>
+            </div>
+          </div>`;
+      }
+      html += `</div>`;
+    }
+
+    const u = data.usage || {};
+    if (u.total_tokens !== undefined) {
+      html += `<div class="meta">${u.total_tokens} tokens ·
+        $${(u.total_cost_usd || 0).toFixed(5)} ·
+        ${Math.round(u.total_latency_ms || 0)} ms ·
+        retrieved ${data.retrieved.length} chunk(s)</div>`;
+    }
+    out.innerHTML = html;
+  }
+
+  async function ask() {
+    const question = q.value.trim();
+    if (!question) return;
+    go.disabled = true;
+    out.innerHTML = `<p class="loading">Searching the documents</p>`;
+    try {
+      const res = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        out.innerHTML = `<p class="error">${escapeHtml(err.detail || res.statusText)}</p>`;
+        return;
+      }
+      renderAnswer(await res.json());
+    } catch (e) {
+      out.innerHTML = `<p class="error">Network error: ${escapeHtml(String(e))}</p>`;
+    } finally {
+      go.disabled = false;
+    }
+  }
+
+  go.addEventListener("click", ask);
+  q.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") ask();
+  });
+</script>
+</body>
+</html>

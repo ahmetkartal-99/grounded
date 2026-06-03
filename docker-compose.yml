@@ -1,0 +1,23 @@
+# Convenience wrapper for running grounded locally with Docker.
+#
+#   docker compose up --build
+#
+# The API + web UI will be available at http://localhost:8000.
+# Your OpenAI key is read from a local .env file (see .env.example) and is
+# never baked into the image.
+
+services:
+  grounded:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Forwarded from your shell / .env so the key stays out of the image.
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    env_file:
+      - .env
+    volumes:
+      # Persist the generated index on the host so it survives restarts and
+      # can be rebuilt with `docker compose run grounded grounded ingest ...`.
+      - ./data:/app/data
+    restart: unless-stopped
